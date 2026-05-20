@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>WebForm2</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 13px; margin: 15px; }
+        select {
+            width: 420px;
+            height: 200px;
+            background-color: #6b6b2a;
+            color: white;
+            border: 1px solid #555;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            padding: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div th:if="${customer != null}">
+    <select size="10">
+        <option th:text="'ID: '            + ${customer.id}"></option>
+        <option th:text="'Customer Name: ' + ${customer.customerName}"></option>
+        <option th:text="'E-mail: '        + ${customer.email}"></option>
+        <option th:text="'Phone: '         + ${customer.phone}"></option>
+        <option th:text="'Address: '       + ${customer.address}"></option>
+        <option th:text="'City: '          + ${customer.city}"></option>
+        <option th:text="'Zip Code: '      + ${customer.zipCode}"></option>
+        <option th:text="'Country: '       + ${customer.country}"></option>
+    </select>
+</div>
+
+<div th:if="${customer == null}">
+    No customer selected. <a href="/webform1">Go back</a>
+</div>
+
+</body>
+</html>

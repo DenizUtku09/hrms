@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>WebForm1</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 13px; margin: 15px; }
+        table { border-collapse: collapse; }
+        td { padding: 3px 6px; vertical-align: middle; }
+        .lbl { text-align: right; font-weight: normal; min-width: 100px; }
+        input[type="text"], select { width: 185px; border: 1px solid #999; padding: 2px 3px; }
+        .err { color: red; font-size: 11px; white-space: nowrap; }
+        .err-dyn { color: red; font-size: 11px; white-space: nowrap; }
+        .btn {
+            background-color: #ece9d8; border: 1px outset #999;
+            padding: 2px 10px; cursor: pointer; font-size: 12px;
+        }
+        .listbox-wrap { margin-top: 8px; }
+        select[name="selectedCustomer"] {
+            width: 220px; height: 90px;
+            background-color: #ffffcc; border: 1px solid #ccc;
+            display: block;
+        }
+        .show-btn { margin-top: 6px; }
+    </style>
+</head>
+<body>
+
+<form th:action="@{/webform1/insert}" th:object="${customer}" method="post">
+    <table>
+        <tr>
+            <td class="lbl">ID</td>
+            <td><input type="text" th:field="*{id}" /></td>
+            <td><span class="err" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></span></td>
+        </tr>
+        <tr>
+            <td class="lbl">Customer name</td>
+            <td><input type="text" th:field="*{customerName}" /></td>
+            <td><span class="err" th:if="${#fields.hasErrors('customerName')}" th:errors="*{customerName}"></span></td>
+        </tr>
+        <tr>
+            <td class="lbl">e-mail</td>
+            <td><input type="text" th:field="*{email}" /></td>
+            <td>
+                <span class="err" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="lbl">Phone</td>
+            <td><input type="text" th:field="*{phone}" /></td>
+            <td>
+                <span class="err-dyn" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="lbl">Address</td>
+            <td><input type="text" th:field="*{address}" /></td>
+            <td><span class="err" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></span></td>
+        </tr>
+        <tr>
+            <td class="lbl">City</td>
+            <td><input type="text" th:field="*{city}" /></td>
+            <td><span class="err" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span></td>
+        </tr>
+        <tr>
+            <td class="lbl">Zip Code</td>
+            <td><input type="text" th:field="*{zipCode}" /></td>
+            <td>
+                <span class="err-dyn" th:if="${#fields.hasErrors('zipCode')}" th:errors="*{zipCode}"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="lbl">Country</td>
+            <td>
+                <select th:field="*{country}">
+                    <option value="">-- Select --</option>
+                    <option th:each="c : ${countries}" th:value="${c}" th:text="${c}"></option>
+                </select>
+            </td>
+            <td><span class="err" th:if="${#fields.hasErrors('country')}" th:errors="*{country}"></span></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td><input type="submit" value="Insert" class="btn" /></td>
+        </tr>
+    </table>
+</form>
+
+<form th:action="@{/webform1/show-details}" method="post" class="listbox-wrap">
+    <select name="selectedCustomer" size="5">
+        <option th:each="c : ${customers}"
+                th:value="${c.id + '--' + c.customerName}"
+                th:text="${c.id + '--' + c.customerName}">
+        </option>
+    </select>
+    <div class="show-btn">
+        <input type="submit" value="Show the details of the selected customer" class="btn" />
+    </div>
+</form>
+
+</body>
+</html>
