@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BreatheFree — Quit Smoking, Heal Your Body</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a7 7 0 0 0-4 12.7c.6.4 1 1.1 1 1.8V18a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-1.5c0-.7.4-1.4 1-1.8A7 7 0 0 0 12 2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>BreatheFree</h1>
+          <p class="tagline">Your body is healing. See how.</p>
+        </div>
+      </div>
+
+      <div class="tracker">
+        <div class="tracker-row">
+          <label for="quitDate">I quit on</label>
+          <input type="datetime-local" id="quitDate" />
+        </div>
+        <div class="tracker-stats" id="trackerStats">
+          <div class="stat"><span class="stat-num" id="daysNum">0</span><span class="stat-label">days</span></div>
+          <div class="stat"><span class="stat-num" id="hoursNum">0</span><span class="stat-label">hours</span></div>
+          <div class="stat"><span class="stat-num" id="cigsNum">0</span><span class="stat-label">cigarettes avoided</span></div>
+          <div class="stat"><span class="stat-num" id="moneyNum">$0</span><span class="stat-label">saved</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="body-panel">
+        <h2>Hover any part of your body</h2>
+        <p class="hint">Discover what's healing inside you right now.</p>
+
+        <div class="body-stage">
+          <svg viewBox="0 0 360 720" class="body-svg" id="bodySvg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="skinGrad" cx="50%" cy="40%" r="70%">
+                <stop offset="0%" stop-color="#f5d9c1"/>
+                <stop offset="100%" stop-color="#d4a585"/>
+              </radialGradient>
+              <linearGradient id="bgGlow" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#1a2942" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#1a2942" stop-opacity="0.4"/>
+              </linearGradient>
+              <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="6" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Backdrop glow -->
+            <ellipse cx="180" cy="680" rx="120" ry="14" fill="#000" opacity="0.18"/>
+
+            <!-- Body silhouette -->
+            <g id="bodySilhouette" fill="url(#skinGrad)" stroke="#8a6244" stroke-width="1.2">
+              <!-- Neck -->
+              <path d="M158 130 L158 165 Q180 175 202 165 L202 130 Z"/>
+              <!-- Torso -->
+              <path d="M120 175
+                       Q105 195 105 230
+                       L98 320
+                       Q95 360 100 400
+                       L108 470
+                       Q112 495 118 510
+                       L150 510
+                       Q150 500 150 488
+                       L150 470
+                       L210 470
+                       L210 488
+                       Q210 500 210 510
+                       L242 510
+                       Q248 495 252 470
+                       L260 400
+                       Q265 360 262 320
+                       L255 230
+                       Q255 195 240 175
+                       Q220 165 180 165
+                       Q140 165 120 175 Z"/>
+              <!-- Left arm -->
+              <path d="M108 200 Q88 230 82 290 Q78 350 88 410 Q95 445 100 470 L118 470 Q112 440 110 410 Q108 360 115 310 Q120 260 128 220 Z"/>
+              <!-- Right arm -->
+              <path d="M252 200 Q272 230 278 290 Q282 350 272 410 Q265 445 260 470 L242 470 Q248 440 250 410 Q252 360 245 310 Q240 260 232 220 Z"/>
+              <!-- Left hand -->
+              <ellipse cx="92" cy="485" rx="14" ry="22"/>
+              <!-- Right hand -->
+              <ellipse cx="268" cy="485" rx="14" ry="22"/>
+              <!-- Left leg -->
+              <path d="M118 510 Q115 560 118 620 Q120 660 125 690 L155 690 Q157 660 156 620 Q154 560 152 510 Z"/>
+              <!-- Right leg -->
+              <path d="M242 510 Q245 560 242 620 Q240 660 235 690 L205 690 Q203 660 204 620 Q206 560 208 510 Z"/>
+              <!-- Left foot -->
+              <ellipse cx="140" cy="695" rx="20" ry="10"/>
+              <!-- Right foot -->
+              <ellipse cx="220" cy="695" rx="20" ry="10"/>
+            </g>
+
+            <!-- Hair -->
+            <path d="M138 80 Q140 50 180 48 Q220 50 222 80 Q230 100 225 125 L225 105 Q220 95 180 92 Q140 95 135 105 L135 125 Q130 100 138 80 Z" fill="#3a2a1d"/>
+
+            <!-- Head (in front of hair sides) -->
+            <ellipse cx="180" cy="105" rx="42" ry="48" fill="url(#skinGrad)" stroke="#8a6244" stroke-width="1.2"/>
+
+            <!-- Face features -->
+            <g fill="#3a2a1d">
+              <ellipse cx="165" cy="105" rx="2.5" ry="3"/>
+              <ellipse cx="195" cy="105" rx="2.5" ry="3"/>
+            </g>
+            <path d="M170 130 Q180 135 190 130" stroke="#a06044" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M178 115 Q180 120 182 115" stroke="#a06044" stroke-width="1" fill="none"/>
+
+            <!-- ===== Interactive parts (overlays) ===== -->
+            <g id="hotspots">
+              <!-- Brain -->
+              <ellipse class="part" data-part="brain" cx="180" cy="92" rx="34" ry="32"/>
+
+              <!-- Mouth / Throat -->
+              <ellipse class="part" data-part="mouth" cx="180" cy="148" rx="22" ry="18"/>
+
+              <!-- Lungs (two ovals) -->
+              <path class="part" data-part="lungs"
+                d="M140 200
+                   Q120 220 122 270
+                   Q126 300 145 305
+                   Q160 305 162 280
+                   L162 210
+                   Q160 195 150 195 Z
+                   M220 200
+                   Q240 220 238 270
+                   Q234 300 215 305
+                   Q200 305 198 280
+                   L198 210
+                   Q200 195 210 195 Z"/>
+
+              <!-- Heart -->
+              <path class="part" data-part="heart"
+                d="M170 235
+                   Q160 220 145 230
+                   Q135 240 145 260
+                   Q160 280 180 295
+                   Q200 280 215 260
+                   Q225 240 215 230
+                   Q200 220 190 235
+                   Q183 245 180 250
+                   Q177 245 170 235 Z"/>
+
+              <!-- Stomach -->
+              <ellipse class="part" data-part="stomach" cx="180" cy="345" rx="46" ry="32"/>
+
+              <!-- Liver -->
+              <path class="part" data-part="liver"
+                d="M135 320
+                   Q130 340 140 360
+                   Q170 365 178 348
+                   Q180 330 170 320
+                   Q150 312 135 320 Z"/>
+
+              <!-- Skin (whole arms area) -->
+              <path class="part" data-part="skin"
+                d="M82 290
+                   Q78 350 88 410
+                   Q95 445 100 470
+                   L118 470
+                   Q112 440 110 410
+                   Q108 360 115 310
+                   Q120 260 128 220
+                   L108 200
+                   Q88 230 82 290 Z
+                   M278 290
+                   Q282 350 272 410
+                   Q265 445 260 470
+                   L242 470
+                   Q248 440 250 410
+                   Q252 360 245 310
+                   Q240 260 232 220
+                   L252 200
+                   Q272 230 278 290 Z"/>
+
+              <!-- Blood / Circulation (legs) -->
+              <path class="part" data-part="blood"
+                d="M118 520
+                   Q115 570 118 625
+                   Q120 660 125 685
+                   L155 685
+                   Q157 660 156 625
+                   Q154 570 152 520 Z
+                   M242 520
+                   Q245 570 242 625
+                   Q240 660 235 685
+                   L205 685
+                   Q203 660 204 625
+                   Q206 570 208 520 Z"/>
+
+              <!-- Hands (fingertips) -->
+              <ellipse class="part" data-part="hands" cx="92" cy="485" rx="20" ry="28"/>
+              <ellipse class="part" data-part="hands" cx="268" cy="485" rx="20" ry="28"/>
+
+              <!-- Eyes -->
+              <ellipse class="part" data-part="eyes" cx="165" cy="105" rx="10" ry="7"/>
+              <ellipse class="part" data-part="eyes" cx="195" cy="105" rx="10" ry="7"/>
+
+              <!-- Bones (chest area lower / pelvis hint) -->
+              <ellipse class="part" data-part="bones" cx="180" cy="450" rx="44" ry="20"/>
+
+              <!-- Immune system (whole torso center) -->
+              <ellipse class="part" data-part="immune" cx="180" cy="400" rx="60" ry="20"/>
+            </g>
+
+            <!-- Smoke particles that fade away -->
+            <g id="smoke" opacity="0.55">
+              <circle cx="120" cy="60" r="10" fill="#aab4c4" opacity="0.5">
+                <animate attributeName="cy" values="60;20;60" dur="6s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.5;0;0.5" dur="6s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="240" cy="50" r="8" fill="#aab4c4" opacity="0.4">
+                <animate attributeName="cy" values="50;10;50" dur="7s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.4;0;0.4" dur="7s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="180" cy="40" r="6" fill="#aab4c4" opacity="0.45">
+                <animate attributeName="cy" values="40;5;40" dur="5s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.45;0;0.45" dur="5s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+          </svg>
+
+          <!-- Floating label that follows the cursor -->
+          <div class="floating-label" id="floatingLabel"></div>
+        </div>
+      </section>
+
+      <aside class="info-panel" id="infoPanel">
+        <div class="info-default" id="infoDefault">
+          <div class="big-icon">
+            <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2v6m0 8v6M2 12h6m8 0h6"/>
+              <circle cx="12" cy="12" r="4"/>
+            </svg>
+          </div>
+          <h3>Your body. Healing in real time.</h3>
+          <p>Hover over any organ or body part on the figure to see exactly how it recovers when you stop smoking.</p>
+          <ul class="quick-list">
+            <li><strong>20 minutes</strong> — your heart rate drops</li>
+            <li><strong>12 hours</strong> — carbon monoxide leaves your blood</li>
+            <li><strong>2 weeks</strong> — your circulation improves</li>
+            <li><strong>1 year</strong> — heart disease risk is cut in half</li>
+            <li><strong>10 years</strong> — lung cancer risk drops 50%</li>
+          </ul>
+        </div>
+
+        <div class="info-detail" id="infoDetail" hidden>
+          <div class="info-header">
+            <div class="info-icon" id="infoIcon"></div>
+            <div>
+              <h3 id="infoTitle"></h3>
+              <p class="info-sub" id="infoSubtitle"></p>
+            </div>
+          </div>
+
+          <div class="benefits" id="infoBenefits"></div>
+
+          <div class="timeline" id="infoTimeline"></div>
+        </div>
+      </aside>
+    </main>
+
+    <section class="motivation">
+      <blockquote id="quote">"Quitting smoking is the single best thing you can do for your health."</blockquote>
+      <button id="newQuoteBtn" class="ghost-btn">New motivation</button>
+    </section>
+
+    <footer>
+      <p>BreatheFree · Health information adapted from public health guidelines (CDC, NHS, WHO).
+        Not medical advice — consult a healthcare professional.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
